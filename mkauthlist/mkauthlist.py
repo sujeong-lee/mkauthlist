@@ -139,6 +139,7 @@ revtex_authlist = r"""
 revtex_document = r"""
 \documentclass[reprint,superscriptaddress]{revtex4-1}
 \pagestyle{empty}
+\usepackage{orcidlink}
 \begin{document}
 \title{%(title)s}
 
@@ -507,7 +508,7 @@ if __name__ == "__main__":
             authorkey = '{%s}'%(d['Authorname'])
 
             if args.orcid and d['ORCID']:
-                authorkey = '[%s]'%d['ORCID'] + authorkey
+                authorkey = '{%s\,\orcidlink{%s}}'%(d['Authorname'], d['ORCID'])
 
             if authorkey not in authdict.keys():
                 authdict[authorkey] = [d['Affiliation']]
